@@ -487,9 +487,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 108px; }
   text-decoration: none;
 }
 .hero-secondary:hover { background: #ffffff14; }
-.hero-secondary svg, .hero-footnote svg { width: 15px; height: 15px; }
-.hero-footnote { display: flex; align-items: center; gap: 7px; margin: 22px 0 0; color: var(--muted); font-size: .8rem; }
-.hero-footnote svg { color: #a6a2d6; }
+.hero-secondary svg { width: 15px; height: 15px; }
 
 .glass-stage {
   position: relative;
@@ -497,7 +495,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 108px; }
   overflow: clip;
   min-width: 0;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   border-radius: 27px;
   min-height: 510px;
   border: 1px solid #a7a0ee55;
@@ -507,9 +505,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 108px; }
     #121528;
   box-shadow: inset 0 1px #e2dbff39, inset 0 -1px #a184ff2e, 0 30px 75px #04050d88, 0 0 56px #6752c51e;
 }
-.preview-header { z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 16px 17px 0; }
-.preview-header h2 { margin: 0; padding-left: 3px; font: 700 .92rem/1.3 var(--display); color: #eeebff; }
 .preview-switch {
+  z-index: 2;
+  justify-self: end;
+  margin: 16px 17px 0;
   padding: 3px;
   display: flex;
   gap: 2px;
@@ -588,49 +587,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 108px; }
 .document-note { margin-top: 14px; font-size: .72rem; color: #554975; }
 .document-receipt .document-note { color: #1e584a; }
 .document-note svg { width: 13px; height: 13px; }
-.preview-status {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  position: absolute;
-  right: -37px;
-  bottom: -18px;
-  min-width: 183px;
-  padding: 9px 11px;
-  border: 1px solid #dfd7ff7a;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #3b3860, #211d3be8);
-  box-shadow: inset 0 1px #f1e6ff30, 0 11px 24px #08091784;
-  transform: translateZ(41px) rotate(9deg);
-  color: #f6f1ff;
-  transition: transform .4s ease, border-color .3s ease;
-}
-[data-preview="receipt"] .preview-status { transform: translate3d(0, -5px, 41px) rotate(6deg); border-color: #9ef9d190; }
-.preview-status-icon {
-  width: 33px;
-  height: 33px;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: #dbab6530;
-  color: #ffd3a0;
-  transition: background-color .28s ease, color .28s ease, transform .4s cubic-bezier(.22,.8,.25,1);
-}
-.preview-status-icon svg { width: 17px; height: 17px; }
-[data-preview="receipt"] .preview-status-icon { background: #83ffca26; color: #b2ffdc; transform: scale(1.07); }
-.preview-status small, .preview-status strong { display: block; }
-.preview-status small { font-size: .68rem; color: #cfcae4; }
-.preview-status strong { font-size: .79rem; margin-top: 2px; }
-[data-preview="invoice"] .preview-paid,
-[data-preview="invoice"] .preview-status-icon svg:last-child,
-[data-preview="receipt"] .preview-unpaid,
-[data-preview="receipt"] .preview-status-icon svg:first-child { display: none; }
-.preview-caption { z-index: 1; justify-self: start; color: #ded9ef; background: #0d0d1cd9; border: 1px solid #ffffff23; border-radius: 7px; padding: 5px 8px; margin: 0 0 13px 17px; font-size: .72rem; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-first-entry .hero-copy > * { animation: sheet-enter .58s cubic-bezier(.2,.8,.25,1) var(--hero-offset) both; }
   .hero-first-entry .hero-description { animation-delay: calc(var(--hero-offset) + .06s); }
   .hero-first-entry .hero-actions { animation-delay: calc(var(--hero-offset) + .12s); }
-  .hero-first-entry .hero-footnote { animation-delay: calc(var(--hero-offset) + .16s); }
   .hero-first-entry .glass-arrival { animation: glass-arrival .75s cubic-bezier(.2, .8, .25, 1) var(--hero-offset) both; }
   @keyframes glass-arrival {
     from { transform: translateY(16px) scale(.97); opacity: 0; }
@@ -690,22 +650,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 108px; }
   .hero-description { margin-block: 9px 13px; font-size: .875rem; line-height: 1.5; }
   .hero-actions { gap: 9px; }
   .hero-actions .button, .hero-secondary { min-height: 44px; padding-inline: 13px; font-size: .85rem; }
-  .hero-footnote { margin-top: 12px; font-size: .75rem; }
   .glass-stage { min-height: 0; border-radius: 18px; }
-  .preview-header { padding: 9px 9px 0; }
-  .preview-header h2 { font-size: .83rem; }
+  .preview-switch { margin: 9px 9px 0; }
   .preview-switch .preview-toggle { min-height: 44px; padding-inline: 8px; font-size: .76rem; }
-  .preview-scene { min-height: 0; padding: 10px 26px 25px 11px; }
+  .preview-scene { min-height: 0; padding: 17px 26px 25px 11px; }
   .glass-stack { height: clamp(208px, 52vw, 232px); }
   .document-face { padding-block: 12px; }
   .document-label { margin-top: 9px; }
   .document-lines { margin-block: 8px 7px; padding-block: 6px; }
   .document-total strong { font-size: 1.6rem; }
   .document-note { margin-top: 8px; }
-  .preview-status { bottom: -30px; right: -21px; min-width: 0; gap: 7px; padding: 6px 7px; }
-  .preview-status-icon { width: 28px; height: 28px; }
-  .preview-status strong { font-size: .71rem; }
-  .preview-caption { margin: 0 0 9px 9px; }
   .section-head h2, .payment-guide h2 { font-size: clamp(1.4rem, 5.8vw, 1.8rem); }
   .section-head .button { font-size: .84rem; }
   .payment-guide { margin-top: 38px; }
@@ -721,17 +675,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 108px; }
   .checkout-actions { margin-top: 10px; }
 }
 @media (max-width: 360px) {
-  .preview-header { gap: 6px; }
-  .preview-header h2 { font-size: .76rem; }
   .preview-switch .preview-toggle { gap: 4px; padding-inline: 5px; }
   .preview-scene { padding-inline: 5px 24px; }
   .glass-arrival { width: 80%; }
   .section-head .button { white-space: nowrap; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .mast, .preview-switch, .preview-caption { backdrop-filter: none; background: var(--surface); }
+  .mast, .preview-switch { backdrop-filter: none; background: var(--surface); }
   .glass-layer { background: #514576; }
-  .preview-status { background: #292445; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

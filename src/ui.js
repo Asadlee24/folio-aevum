@@ -97,15 +97,11 @@ function hero(preview) {
         ${newButton()}
         <a class="hero-secondary" href="#payment-guide-title">How it works ${icon('chevron-down')}</a>
       </div>
-      <p class="hero-footnote">${icon('shield-check')} Testnet payments use test tokens</p>
     </div>
-    <section class="glass-stage" aria-labelledby="preview-title">
-      <div class="preview-header">
-        <h2 id="preview-title">Payment preview</h2>
-        <div class="preview-switch" role="group" aria-label="Document preview">
-          ${button('Invoice', 'preview', { symbol: 'file-text', className: 'preview-toggle', attrs: `data-id="invoice" aria-controls="preview-document" aria-pressed="${!paid}"` })}
-          ${button('Receipt', 'preview', { symbol: 'receipt', className: 'preview-toggle', attrs: `data-id="receipt" aria-controls="preview-document" aria-pressed="${paid}"` })}
-        </div>
+    <section class="glass-stage" aria-label="Example invoice and receipt">
+      <div class="preview-switch" role="group" aria-label="Document preview">
+        ${button('Invoice', 'preview', { symbol: 'file-text', className: 'preview-toggle', attrs: `data-id="invoice" aria-controls="preview-document" aria-pressed="${!paid}"` })}
+        ${button('Receipt', 'preview', { symbol: 'receipt', className: 'preview-toggle', attrs: `data-id="receipt" aria-controls="preview-document" aria-pressed="${paid}"` })}
       </div>
       <div class="preview-scene" data-preview="${preview}">
         <div class="glass-arrival">
@@ -130,14 +126,9 @@ function hero(preview) {
                 <span class="document-note">${icon('shield-check')} Aevum Testnet</span>
               </div>
             </div>
-            <div class="preview-status" aria-hidden="true">
-              <span class="preview-status-icon">${icon('clock')}${icon('shield-check')}</span>
-              <span><small>Payment status</small><strong class="preview-unpaid">Awaiting payment</strong><strong class="preview-paid">Payment confirmed</strong></span>
-            </div>
           </div>
         </div>
       </div>
-      <p class="preview-caption">Sample data · No transaction</p>
     </section>
   </section>`;
 }
