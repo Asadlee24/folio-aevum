@@ -4,6 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0c0d17">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const bar = document.querySelector('meta[name="theme-color"]');
+      function apply(value) {
+        root.dataset.theme = value === 'light' ? 'light' : 'dark';
+        bar.content = root.dataset.theme === 'light' ? '#f8f8fa' : '#0c0d17';
+        document.querySelectorAll('.theme-toggle').forEach(button =>
+          button.setAttribute('aria-pressed', String(root.dataset.theme === 'light')));
+        window.dispatchEvent(new Event('folio-theme'));
+      }
+      try { apply(localStorage.getItem('folio-theme')); } catch { apply('dark'); }
+      window.addEventListener('storage', event => {
+        if (event.key === 'folio-theme') apply(event.newValue);
+      });
+      document.addEventListener('click', event => {
+        if (!event.target.closest('.theme-toggle')) return;
+        apply(root.dataset.theme === 'light' ? 'dark' : 'light');
+        try { localStorage.setItem('folio-theme', root.dataset.theme); } catch {}
+      });
+    })();
+  </script>
   <meta name="description" content="Folio turns a freelancer's invoice into a payment link and an Aevum testnet receipt.">
   <title>Folio — Beautifully simple invoicing</title>
   <link rel="icon" href="/assets/folio-mark.png">
