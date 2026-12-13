@@ -687,3 +687,34 @@ html { scroll-behavior: smooth; scroll-padding-top: 108px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Size the headline against the actual copy column on wide screens. */
+@media (min-width: 851px) {
+  .hero-copy { container-type: inline-size; }
+  .folio-hero h1 { font-size: clamp(2.35rem, 13.45cqi, 4.2rem); }
+  .folio-hero { margin-bottom: clamp(60px, 7vw, 88px); }
+}
+.hero-copy #featured-invoice { min-height: 52px; padding-top: 8px; }
+.receipt-demo {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  color: #d4c9ff; font-size: .91rem; font-weight: 650; text-decoration: none;
+}
+.receipt-demo svg { width: 16px; height: 16px; flex: none; }
+.receipt-demo svg:first-child { color: #71e0bc; }
+.receipt-demo:hover { color: white; text-decoration: underline; text-underline-offset: 4px; }
+.receipt-demo small { color: #bcb9d0; font-size: .81rem; font-weight: 500; }
+@media (max-width: 640px) {
+  .folio-hero h1 { font-size: clamp(1.9rem, 9.1vw, 2.55rem); }
+  .hero-description { font-size: .96rem; line-height: 1.48; }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .hero-actions :is(.button,.hero-secondary) { justify-content: center; padding-inline: 5px; gap: 5px; min-height: 48px; }
+  .hero-copy #featured-invoice { padding-top: 3px; min-height: 47px; }
+  .receipt-demo { font-size: .86rem; gap: 6px; }
+  .section-head { flex-wrap: wrap; }
+  .section-head > div { flex: 1 1 155px; }
+  .section-head p { font-size: .88rem; }
+}
+@media (max-width: 379px) {
+  .receipt-demo small { display: none; }
+  .hero-actions :is(.button,.hero-secondary) { font-size: .8rem; }
+}
