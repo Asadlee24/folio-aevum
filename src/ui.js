@@ -55,16 +55,12 @@ export function header(state, checkout = false) {
 export function featuredInvoice(featured) {
   if (!featured) return '';
   const paid = featured.state === 'paid';
-  return `<section class="example-section" aria-labelledby="example-title">
-    <h2 id="example-title">${paid ? 'Explore a real receipt' : 'Explore a real invoice'}</h2>
-    <a class="example-row" href="${esc(featured.url)}">
-      <span class="setting-icon">${icon(paid ? 'check' : 'receipt')}</span>
-      <span class="example-name"><strong>${esc(featured.merchant || shortAddress(featured.issuer))}</strong>
-        <small>Invoice #${esc(featured.id)}</small></span>
-      <span class="example-value"><strong>${price(featured.amount)} <small>tUSD8</small></strong>${badge(featured.state)}</span>
-      <span class="example-chevron">${icon('chevron-right')}</span>
-    </a>
-  </section>`;
+  return `<a class="receipt-demo" href="${esc(featured.url)}">
+    ${icon(paid ? 'check' : 'receipt')}
+    ${paid ? 'View a paid receipt' : 'View a sample invoice'}
+    <small>· No wallet needed to view</small>
+    ${icon('chevron-right')}
+  </a>`;
 }
 
 const paymentSteps = [
@@ -87,16 +83,17 @@ function paymentGuide() {
   </section>`;
 }
 
-function hero(preview) {
+function hero(preview, sample = '') {
   const paid = preview === 'receipt';
   return `<section class="folio-hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">Send an invoice.<br><span>Share a receipt.</span></h1>
-      <p class="hero-description">Send your client one payment link. Once they pay, that same link becomes a receipt they can verify on Aevum.</p>
+      <p class="hero-description">Share one link. When your client pays in tUSD8, the same link becomes a receipt they can verify on Aevum.</p>
       <div class="hero-actions">
         ${newButton()}
         <a class="hero-secondary" href="#payment-guide-title">How it works ${icon('chevron-down')}</a>
       </div>
+      ${sample}
     </div>
     <section class="glass-stage" aria-label="Example invoice and receipt">
       <div class="preview-switch" role="group" aria-label="Document preview">
@@ -187,7 +184,7 @@ export function workspace(state, collection) {
       hero(state.preview) + paymentGuide() + '</main>' + footer();
   }
   return header(state) + `<main class="workspace" id="main" tabindex="-1">
-    ${hero(state.preview)}
+    ${hero(state.preview, state.recording ? '' : '<div id="featured-invoice">' + featuredInvoice(state.featured) + '</div>')}
     <section class="invoices" aria-labelledby="invoice-title">
       <div class="section-head">
         <div><h2 id="invoice-title">Your workspace</h2><p>Manage your invoices and receipts.</p></div>
@@ -204,7 +201,7 @@ export function workspace(state, collection) {
     (state.count > 10 ? '<div class="pagination">' +
       button('Previous', 'previous', { disabled: state.offset === 0 }) + '<span>' + (state.offset + 1) + '–' + Math.min(state.offset + 10, state.count) + ' of ' + state.count + '</span>' +
       button('Next', 'next', { disabled: state.offset + 10 >= state.count }) + '</div>' : '') +
-    '</div></section>' + (state.recording ? '' : '<div id="featured-invoice">' + featuredInvoice(state.featured) + '</div>') +
+    '</div></section>' +
     paymentGuide() + '</main>' + footer();
 }
 
