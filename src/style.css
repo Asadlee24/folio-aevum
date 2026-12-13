@@ -718,3 +718,79 @@ html { scroll-behavior: smooth; scroll-padding-top: 108px; }
   .receipt-demo small { display: none; }
   .hero-actions :is(.button,.hero-secondary) { font-size: .8rem; }
 }
+
+.theme-toggle {
+  display:grid; place-items:center; flex:none; width:44px; height:44px;
+  color:var(--ink); background:transparent; border:1px solid var(--line);
+  border-radius:12px; cursor:pointer; touch-action:manipulation;
+}
+.theme-toggle:hover { background:var(--soft); }
+.theme-toggle svg { width:19px; height:19px; }
+.theme-toggle .moon, [data-theme=light] .theme-toggle .sun { display:none; }
+[data-theme=light] .theme-toggle .moon { display:block; }
+@media (prefers-reduced-motion:no-preference) {
+  .theme-toggle:active { transform:scale(.94); }
+  .theme-toggle svg { animation:folio-turn .24s ease-out; }
+  @keyframes folio-turn { from { opacity:.3; transform:rotate(-32deg) scale(.8); } }
+}
+@media (min-width:721px) and (max-width:1150px) {
+  .mast-inner { grid-template-columns:1fr auto auto; gap:12px; }
+  .mast-wallet .net { display:none; }
+}
+@media (max-width:400px) {
+  .mast-wallet { gap:4px; }
+  .mast-inner { column-gap:4px; }
+  .header-wallet svg { display:none; }
+  .mast-wallet .header-wallet { padding-inline:7px; font-size:.78rem; }
+  .brand { gap:3px; font-size:1.25rem; }
+}
+@media (max-width:345px) { .mast-inner .brand-mark { display:none; } }
+
+/* Porcelain surfaces and ink controls. Keep green for settlement. */
+:root[data-theme=light] {
+  color-scheme:light;
+  --paper:#f8f8fa; --surface:#fff; --ink:#19191e; --muted:#595963;
+  --line:#dedee4; --soft:#efeff3; --accent:#413473; --mint:#e1f5ec;
+  --shadow:0 6px 20px #19192308,0 1px 3px #19192305;
+}
+[data-theme=light] body { background:var(--paper); }
+[data-theme=light] .mast { background:#ffffffef; border-color:var(--line); box-shadow:var(--shadow); }
+[data-theme=light] :is(.primary-nav,.preview-switch) { background:var(--soft); border-color:var(--line); }
+[data-theme=light] :is(.primary-nav button[aria-current=page],.preview-switch .preview-toggle[aria-pressed=true]) {
+  background:white; color:var(--ink); border-color:var(--line); box-shadow:0 1px 4px #14141e18;
+}
+[data-theme=light] .network-dot { background:#10835a; box-shadow:none; }
+[data-theme=light] .folio-hero h1 span { background:none; color:#555562; -webkit-text-fill-color:currentColor; }
+[data-theme=light] :is(.hero-description,.receipt-demo small,.preview-switch .preview-toggle,.checkout-amount small) { color:var(--muted); }
+[data-theme=light] :is(.receipt-demo,.preview-switch .preview-toggle:hover) { color:var(--ink); }
+[data-theme=light] .button.primary { background:var(--ink); color:white; border-color:var(--ink); box-shadow:0 2px 5px #15151a18; }
+[data-theme=light] .button.primary:hover:not(:disabled) { background:#34343b; }
+[data-theme=light] .hero-secondary { color:var(--ink); background:white; border-color:var(--line); }
+[data-theme=light] :is(.hero-secondary:hover,.button.secondary:hover:not(:disabled),th,.line-items-heading) { background:var(--soft); }
+[data-theme=light] :is(.table-frame,.total-card,.glass-step,.invoice-proof,.checkout-card,.checkout-card:has(.checkout-document)) {
+  border-color:var(--line); background:white; box-shadow:var(--shadow);
+}
+[data-theme=light] .glass-stage { background:#ededf2; border-color:var(--line); box-shadow:var(--shadow); }
+[data-theme=light] .glass-stage::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:center 65% / cover no-repeat url('/assets/folio-optical-glass.webp');
+  filter:grayscale(1) invert(1); opacity:.74;
+}
+[data-theme=light] .glass-layer { background:#ffffff6b; border-color:#fff; box-shadow:0 10px 24px #29283922; }
+[data-theme=light] .document-face { background:white; box-shadow:0 16px 32px #20202b24,0 2px 5px #20202b12; }
+[data-theme=light] :is(.glass-step-icon,.checkout-settlement) { background:var(--soft); border-color:var(--line); color:var(--ink); }
+[data-theme=light] :is(.receipt-paid .checkout-settlement,.glass-step:last-child .glass-step-icon,.checkout-actions > .external) {
+  background:var(--mint); border-color:#bde2d1; color:#12523d;
+}
+[data-theme=light] .payment-confirmation { color:white; }
+[data-theme=light] .checkout-amount { border-color:var(--line); }
+[data-theme=light] :is(.receipt-demo svg:first-child,.verified-name,.total-card.paid dt svg,.status.paid,.setting-icon.success,.receipt-paid .checkout-amount > span,.receipt-paid .checkout-amount small,.checkout-steps li svg,.proof-steps i) { color:#106043; }
+[data-theme=light] .checkout-steps li[aria-current=step] > span { color:white; }
+[data-theme=light] :is(.status:not(.paid,.expired,.cancelled),.proof-steps .pending i) { background:#fff0d9; color:#804400; }
+[data-theme=light] :is(.status.cancelled,.status.expired) { background:var(--soft); color:var(--muted); }
+[data-theme=light] :is(.checkout-note.warning,.total-card.expired dt svg) { color:#884900; }
+[data-theme=light] :is(input:not([type=search]),select) { background:white; color:var(--ink); }
+[data-theme=light] .composer { box-shadow:0 25px 70px #19192330; }
+[data-theme=light] .composer::backdrop { background:#14142166; }
+[data-theme=light] :is(.error,.operation,.button.quiet:hover:not(:disabled)) { background:#fff0f1; color:#932238; }
+[data-theme=light] .button.quiet { color:#a02438; }
