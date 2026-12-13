@@ -42,6 +42,14 @@ export function badge(status) {
 
 export function header(state, checkout = false) {
   const brand = '<a class="brand" href="' + (state.recording ? '/?record=1' : '/') + '" data-action="home" aria-label="Folio home">' + mark + '<span>folio<span class="word-dot">.</span></span></a>';
+  const appearance = `<button type="button" class="theme-toggle" aria-label="Light theme" title="Switch theme" aria-pressed="${document.documentElement.dataset.theme === 'light'}">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+    </svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>
+    </svg>
+  </button>`;
   const network = '<span class="net">' + clock + ' Aevum Testnet</span>';
   const wallet = walletAction(walletLabel(state), 'connect', 'secondary header-wallet', state.busy);
   const nav = checkout ? '' : `<nav aria-label="Workspace" class="primary-nav">
@@ -49,7 +57,7 @@ export function header(state, checkout = false) {
     <button data-action="settings" ${state.view === 'settings' ? 'aria-current="page"' : ''}>Setup &amp; help</button>
   </nav>`;
   return '<header class="mast"><div class="mast-inner">' + brand + nav +
-    '<div class="mast-wallet">' + network + wallet + '</div></div></header>';
+    '<div class="mast-wallet">' + network + appearance + wallet + '</div></div></header>';
 }
 
 export function featuredInvoice(featured) {
