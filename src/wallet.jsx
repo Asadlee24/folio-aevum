@@ -2,7 +2,7 @@ import React, { useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RainbowKitProvider, connectorsForWallets, darkTheme, useAccountModal, useChainModal, useConnectModal } from '@rainbow-me/rainbowkit';
+import { RainbowKitProvider, connectorsForWallets, darkTheme, lightTheme, useAccountModal, useChainModal, useConnectModal } from '@rainbow-me/rainbowkit';
 import { bitgetWallet, injectedWallet, metaMaskWallet, okxWallet, rabbyWallet, rainbowWallet, walletConnectWallet } from '@rainbow-me/rainbowkit/wallets';
 import { WagmiProvider, createConfig, createConnector, http } from 'wagmi';
 import { getAccount, switchChain, watchAccount } from 'wagmi/actions';
@@ -74,6 +74,21 @@ theme.colors.modalBackground = '#171727';
 theme.colors.modalBorder = '#36304b';
 theme.colors.modalTextSecondary = '#b9b4ce';
 
+const daylight = lightTheme({
+  accentColor: '#19191e', accentColorForeground: '#ffffff',
+  borderRadius: 'large', overlayBlur: 'small', fontStack: 'system',
+});
+function WalletAppearance({ children }) {
+  const read = () => document.documentElement.dataset.theme === 'light';
+  const [light, setLight] = React.useState(read);
+  useLayoutEffect(() => {
+    const sync = () => setLight(read());
+    window.addEventListener('folio-theme', sync);
+    return () => window.removeEventListener('folio-theme', sync);
+  }, []);
+  return <RainbowKitProvider theme={light ? daylight : theme} initialChain={aevum} modalSize="compact">{children}</RainbowKitProvider>;
+}
+
 let openModal;
 
 function WalletModals({ onModalChange }) {
@@ -99,9 +114,9 @@ export function mountWallet(onAccountChange, onModalChange) {
     root.render(
       <WagmiProvider config={config}>
         <QueryClientProvider client={queryClient}>
-          <RainbowKitProvider theme={theme} initialChain={aevum} modalSize="compact">
+          <WalletAppearance>
             <WalletModals onModalChange={onModalChange} />
-          </RainbowKitProvider>
+          </WalletAppearance>
         </QueryClientProvider>
       </WagmiProvider>,
     );
